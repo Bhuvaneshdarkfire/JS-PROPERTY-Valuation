@@ -9,6 +9,7 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   server: {
     port: 5173,
+    allowedHosts: ['dev.dpbtechnologies.tech'],
     // Dev convenience: proxy API calls so the browser talks to one origin.
     proxy: { '/api': { target: process.env.VITE_DEV_API_PROXY ?? 'http://localhost:3000', changeOrigin: true } },
   },
