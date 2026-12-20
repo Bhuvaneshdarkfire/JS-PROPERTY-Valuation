@@ -1,0 +1,11 @@
+# Root build context is used only by deploy/nginx/Dockerfile (web build + nginx config).
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+mobile
+backend
+data
+backups
+docs
+.git

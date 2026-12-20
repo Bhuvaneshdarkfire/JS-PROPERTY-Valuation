@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matte graphite brand background (splash + adaptive icon) -->
+    <color name="brand_graphite">#1D2024</color>
+</resources>

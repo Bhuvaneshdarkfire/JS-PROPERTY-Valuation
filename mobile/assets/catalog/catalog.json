@@ -1,0 +1,1460 @@
+{
+  "catalogVersion": 1,
+  "photoCategories": [
+    {
+      "id": "FRONT_EXTERIOR",
+      "label": "Front Exterior",
+      "icon": "home",
+      "legacy": "EXTERIOR_PHOTO",
+      "reportOrder": 1,
+      "subcategories": [
+        {
+          "id": "FRONT_ELEVATION",
+          "label": "Front elevation"
+        },
+        {
+          "id": "MAIN_ENTRANCE",
+          "label": "Main entrance"
+        },
+        {
+          "id": "MAIN_GATE",
+          "label": "Main gate"
+        },
+        {
+          "id": "FRONT_COMPOUND_WALL",
+          "label": "Front compound wall"
+        },
+        {
+          "id": "FRONT_OPEN_SPACE",
+          "label": "Front open space"
+        },
+        {
+          "id": "PROPERTY_NAME_BOARD",
+          "label": "Property name board"
+        }
+      ]
+    },
+    {
+      "id": "REAR_EXTERIOR",
+      "label": "Rear Exterior",
+      "icon": "home_work",
+      "legacy": "EXTERIOR_PHOTO",
+      "reportOrder": 4,
+      "subcategories": [
+        {
+          "id": "REAR_ELEVATION",
+          "label": "Rear elevation"
+        },
+        {
+          "id": "BACKYARD",
+          "label": "Backyard"
+        },
+        {
+          "id": "REAR_ENTRANCE",
+          "label": "Rear entrance"
+        },
+        {
+          "id": "REAR_COMPOUND_WALL",
+          "label": "Rear compound wall"
+        },
+        {
+          "id": "REAR_OPEN_SPACE",
+          "label": "Rear open space"
+        }
+      ]
+    },
+    {
+      "id": "SIDE_EXTERIOR",
+      "label": "Side Exterior",
+      "icon": "view_sidebar",
+      "legacy": "EXTERIOR_PHOTO",
+      "reportOrder": 3,
+      "subcategories": [
+        {
+          "id": "LEFT_SIDE_ELEVATION",
+          "label": "Left side elevation"
+        },
+        {
+          "id": "RIGHT_SIDE_ELEVATION",
+          "label": "Right side elevation"
+        },
+        {
+          "id": "LEFT_SETBACK",
+          "label": "Left setback"
+        },
+        {
+          "id": "RIGHT_SETBACK",
+          "label": "Right setback"
+        },
+        {
+          "id": "SIDE_PASSAGE",
+          "label": "Side passage"
+        }
+      ]
+    },
+    {
+      "id": "ROAD_ACCESS",
+      "label": "Road & Access Way",
+      "icon": "add_road",
+      "legacy": "SITE_PHOTO",
+      "reportOrder": 2,
+      "subcategories": [
+        {
+          "id": "MAIN_ROAD",
+          "label": "Main road"
+        },
+        {
+          "id": "APPROACH_ROAD",
+          "label": "Approach road"
+        },
+        {
+          "id": "PROPERTY_ACCESS_ROAD",
+          "label": "Property access road"
+        },
+        {
+          "id": "ACCESS_WAY",
+          "label": "Access way"
+        },
+        {
+          "id": "ROAD_FACING_PROPERTY",
+          "label": "Road facing property"
+        },
+        {
+          "id": "ROAD_WIDTH",
+          "label": "Road width"
+        },
+        {
+          "id": "ROAD_CONNECTIVITY",
+          "label": "Road connectivity"
+        },
+        {
+          "id": "STREET_VIEW",
+          "label": "Street view"
+        },
+        {
+          "id": "NEARBY_JUNCTION",
+          "label": "Nearby junction"
+        },
+        {
+          "id": "APPROACH_LANDMARK",
+          "label": "Approach landmark"
+        }
+      ]
+    },
+    {
+      "id": "INTERIORS",
+      "label": "Interiors",
+      "icon": "chair",
+      "legacy": "INTERIOR_PHOTO",
+      "reportOrder": 5,
+      "subcategories": [
+        {
+          "id": "ENTRANCE",
+          "label": "Entrance"
+        },
+        {
+          "id": "LIVING_ROOM",
+          "label": "Living room"
+        },
+        {
+          "id": "HALL",
+          "label": "Hall"
+        },
+        {
+          "id": "BEDROOM",
+          "label": "Bedroom"
+        },
+        {
+          "id": "KITCHEN",
+          "label": "Kitchen"
+        },
+        {
+          "id": "DINING_ROOM",
+          "label": "Dining room"
+        },
+        {
+          "id": "BATHROOM",
+          "label": "Bathroom"
+        },
+        {
+          "id": "TOILET",
+          "label": "Toilet"
+        },
+        {
+          "id": "BALCONY",
+          "label": "Balcony"
+        },
+        {
+          "id": "UTILITY_AREA",
+          "label": "Utility area"
+        },
+        {
+          "id": "STORE_ROOM",
+          "label": "Store room"
+        },
+        {
+          "id": "INTERIOR_PASSAGE",
+          "label": "Interior passage"
+        },
+        {
+          "id": "INTERIOR_STAIRCASE",
+          "label": "Interior staircase"
+        }
+      ]
+    },
+    {
+      "id": "STRUCTURE",
+      "label": "Building Structure",
+      "icon": "foundation",
+      "legacy": "SITE_PHOTO",
+      "reportOrder": 6,
+      "subcategories": [
+        {
+          "id": "FOUNDATION",
+          "label": "Foundation"
+        },
+        {
+          "id": "PILLARS",
+          "label": "Pillars"
+        },
+        {
+          "id": "WALLS",
+          "label": "Walls"
+        },
+        {
+          "id": "FLOORING",
+          "label": "Flooring"
+        },
+        {
+          "id": "CEILING",
+          "label": "Ceiling"
+        },
+        {
+          "id": "ROOF",
+          "label": "Roof"
+        },
+        {
+          "id": "TERRACE",
+          "label": "Terrace"
+        },
+        {
+          "id": "STAIRCASE",
+          "label": "Staircase"
+        },
+        {
+          "id": "CONSTRUCTION_QUALITY",
+          "label": "Construction quality"
+        },
+        {
+          "id": "CONSTRUCTION_PROGRESS",
+          "label": "Construction progress"
+        }
+      ]
+    },
+    {
+      "id": "BOUNDARY",
+      "label": "Property Boundary",
+      "icon": "fence",
+      "legacy": "SITE_PHOTO",
+      "reportOrder": 7,
+      "subcategories": [
+        {
+          "id": "FRONT_BOUNDARY",
+          "label": "Front boundary"
+        },
+        {
+          "id": "REAR_BOUNDARY",
+          "label": "Rear boundary"
+        },
+        {
+          "id": "LEFT_BOUNDARY",
+          "label": "Left boundary"
+        },
+        {
+          "id": "RIGHT_BOUNDARY",
+          "label": "Right boundary"
+        },
+        {
+          "id": "COMPOUND_WALL",
+          "label": "Compound wall"
+        },
+        {
+          "id": "FENCING",
+          "label": "Fencing"
+        },
+        {
+          "id": "BOUNDARY_STONES",
+          "label": "Boundary stones"
+        },
+        {
+          "id": "SURVEY_MARKERS",
+          "label": "Survey markers"
+        }
+      ]
+    },
+    {
+      "id": "SURROUNDINGS",
+      "label": "Surroundings",
+      "icon": "location_city",
+      "legacy": "SITE_PHOTO",
+      "reportOrder": 8,
+      "subcategories": [
+        {
+          "id": "NEIGHBOURING_BUILDINGS",
+          "label": "Neighbouring buildings"
+        },
+        {
+          "id": "NEARBY_VACANT_LAND",
+          "label": "Nearby vacant land"
+        },
+        {
+          "id": "COMMERCIAL_SURROUNDINGS",
+          "label": "Commercial surroundings"
+        },
+        {
+          "id": "RESIDENTIAL_SURROUNDINGS",
+          "label": "Residential surroundings"
+        },
+        {
+          "id": "NEARBY_LANDMARKS",
+          "label": "Nearby landmarks"
+        },
+        {
+          "id": "LOCALITY_OVERVIEW",
+          "label": "Locality overview"
+        }
+      ]
+    },
+    {
+      "id": "UTILITIES",
+      "label": "Utilities",
+      "icon": "water_drop",
+      "legacy": "SITE_PHOTO",
+      "reportOrder": 9,
+      "subcategories": [
+        {
+          "id": "WATER_SUPPLY",
+          "label": "Water supply"
+        },
+        {
+          "id": "ELECTRICITY_CONNECTION",
+          "label": "Electricity connection"
+        },
+        {
+          "id": "DRAINAGE",
+          "label": "Drainage"
+        },
+        {
+          "id": "BOREWELL",
+          "label": "Borewell"
+        },
+        {
+          "id": "WATER_TANK",
+          "label": "Water tank"
+        },
+        {
+          "id": "SEPTIC_TANK",
+          "label": "Septic tank"
+        },
+        {
+          "id": "PARKING_FACILITIES",
+          "label": "Parking facilities"
+        }
+      ]
+    },
+    {
+      "id": "LAND_PLOT",
+      "label": "Land & Plot",
+      "icon": "landscape",
+      "legacy": "SITE_PHOTO",
+      "reportOrder": 10,
+      "subcategories": [
+        {
+          "id": "FULL_PLOT_VIEW",
+          "label": "Full plot view"
+        },
+        {
+          "id": "VACANT_LAND",
+          "label": "Vacant land"
+        },
+        {
+          "id": "AGRICULTURAL_LAND",
+          "label": "Agricultural land"
+        },
+        {
+          "id": "PLOT_CORNERS",
+          "label": "Plot corners"
+        },
+        {
+          "id": "LAND_DEVELOPMENT",
+          "label": "Land development"
+        },
+        {
+          "id": "TERRAIN",
+          "label": "Terrain"
+        },
+        {
+          "id": "PLOT_ACCESS",
+          "label": "Plot access"
+        }
+      ]
+    },
+    {
+      "id": "DAMAGES",
+      "label": "Damages & Observations",
+      "icon": "report",
+      "legacy": "SITE_PHOTO",
+      "reportOrder": 11,
+      "subcategories": [
+        {
+          "id": "STRUCTURAL_CRACKS",
+          "label": "Structural cracks"
+        },
+        {
+          "id": "WATER_LEAKAGE",
+          "label": "Water leakage"
+        },
+        {
+          "id": "DAMPNESS",
+          "label": "Dampness"
+        },
+        {
+          "id": "DAMAGED_WALLS",
+          "label": "Damaged walls"
+        },
+        {
+          "id": "INCOMPLETE_CONSTRUCTION",
+          "label": "Incomplete construction"
+        },
+        {
+          "id": "OTHER_DEFECTS",
+          "label": "Other defects"
+        }
+      ]
+    },
+    {
+      "id": "OTHER_EVIDENCE",
+      "label": "Other Evidence",
+      "icon": "photo_library",
+      "legacy": "SITE_PHOTO",
+      "reportOrder": 12,
+      "subcategories": [
+        {
+          "id": "ADDITIONAL_PHOTOGRAPHS",
+          "label": "Additional photographs"
+        },
+        {
+          "id": "SUPPORTING_EVIDENCE",
+          "label": "Supporting evidence"
+        },
+        {
+          "id": "MISCELLANEOUS_PHOTOGRAPHS",
+          "label": "Miscellaneous photographs"
+        }
+      ]
+    }
+  ],
+  "unclassified": {
+    "id": "UNCLASSIFIED",
+    "label": "Unclassified"
+  },
+  "photoFloors": [
+    {
+      "id": "BASEMENT",
+      "label": "Basement"
+    },
+    {
+      "id": "GROUND",
+      "label": "Ground floor"
+    },
+    {
+      "id": "FIRST",
+      "label": "First floor"
+    },
+    {
+      "id": "SECOND",
+      "label": "Second floor"
+    },
+    {
+      "id": "THIRD",
+      "label": "Third floor"
+    },
+    {
+      "id": "TERRACE",
+      "label": "Terrace"
+    }
+  ],
+  "fillPatterns": [
+    {
+      "id": "none",
+      "label": "None",
+      "size": 16,
+      "tile": []
+    },
+    {
+      "id": "solid",
+      "label": "Solid fill",
+      "size": 16,
+      "tile": []
+    },
+    {
+      "id": "diagonal",
+      "label": "Diagonal hatching",
+      "size": 12,
+      "tile": [
+        [
+          "l",
+          0,
+          12,
+          12,
+          0
+        ],
+        [
+          "l",
+          -3,
+          3,
+          3,
+          -3
+        ],
+        [
+          "l",
+          9,
+          15,
+          15,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "crosshatch",
+      "label": "Cross hatching",
+      "size": 12,
+      "tile": [
+        [
+          "l",
+          0,
+          12,
+          12,
+          0
+        ],
+        [
+          "l",
+          0,
+          0,
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "dots",
+      "label": "Dotted pattern",
+      "size": 10,
+      "tile": [
+        [
+          "c",
+          5,
+          5,
+          1.2
+        ]
+      ]
+    },
+    {
+      "id": "brick",
+      "label": "Brick pattern",
+      "size": 16,
+      "tile": [
+        [
+          "l",
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          "l",
+          0,
+          8,
+          16,
+          8
+        ],
+        [
+          "l",
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          "l",
+          8,
+          8,
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "tile",
+      "label": "Tile pattern",
+      "size": 14,
+      "tile": [
+        [
+          "l",
+          0,
+          0,
+          14,
+          0
+        ],
+        [
+          "l",
+          0,
+          0,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "concrete",
+      "label": "Concrete pattern",
+      "size": 18,
+      "tile": [
+        [
+          "c",
+          3,
+          4,
+          0.9
+        ],
+        [
+          "c",
+          12,
+          2,
+          0.7
+        ],
+        [
+          "c",
+          8,
+          10,
+          1.1
+        ],
+        [
+          "c",
+          15,
+          13,
+          0.8
+        ],
+        [
+          "c",
+          4,
+          15,
+          0.7
+        ],
+        [
+          "p",
+          10,
+          15,
+          12,
+          17,
+          14,
+          15,
+          10,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "grass",
+      "label": "Grass pattern",
+      "size": 14,
+      "tile": [
+        [
+          "p",
+          2,
+          9,
+          4,
+          5,
+          6,
+          9
+        ],
+        [
+          "p",
+          9,
+          13,
+          11,
+          9,
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "waves",
+      "label": "Water waves",
+      "size": 16,
+      "tile": [
+        [
+          "p",
+          0,
+          8,
+          4,
+          5,
+          8,
+          8,
+          12,
+          11,
+          16,
+          8
+        ]
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "empty",
+      "label": "Empty / transparent",
+      "fill": "#FFFFFF",
+      "opacity": 0,
+      "pattern": "none",
+      "border": "#2563EB",
+      "borderWidth": 2.5,
+      "lineStyle": "property_boundary"
+    },
+    {
+      "id": "residential",
+      "label": "Residential building",
+      "fill": "#DBEAFE",
+      "opacity": 0.55,
+      "pattern": "diagonal",
+      "border": "#2563EB",
+      "borderWidth": 2.5,
+      "lineStyle": "exterior_wall"
+    },
+    {
+      "id": "concrete",
+      "label": "Concrete",
+      "fill": "#E2E8F0",
+      "opacity": 0.7,
+      "pattern": "concrete",
+      "border": "#475569",
+      "borderWidth": 2.5,
+      "lineStyle": "exterior_wall"
+    },
+    {
+      "id": "brick",
+      "label": "Brick",
+      "fill": "#FECACA",
+      "opacity": 0.55,
+      "pattern": "brick",
+      "border": "#B91C1C",
+      "borderWidth": 2.5,
+      "lineStyle": "exterior_wall"
+    },
+    {
+      "id": "rcc",
+      "label": "RCC structure",
+      "fill": "#CBD5E1",
+      "opacity": 0.6,
+      "pattern": "crosshatch",
+      "border": "#334155",
+      "borderWidth": 3,
+      "lineStyle": "exterior_wall"
+    },
+    {
+      "id": "tile_floor",
+      "label": "Tile flooring",
+      "fill": "#FEF3C7",
+      "opacity": 0.6,
+      "pattern": "tile",
+      "border": "#B45309",
+      "borderWidth": 2,
+      "lineStyle": "interior_wall"
+    },
+    {
+      "id": "agricultural",
+      "label": "Agricultural land",
+      "fill": "#D9F99D",
+      "opacity": 0.5,
+      "pattern": "grass",
+      "border": "#4D7C0F",
+      "borderWidth": 2,
+      "lineStyle": "property_boundary"
+    },
+    {
+      "id": "grass",
+      "label": "Grass",
+      "fill": "#BBF7D0",
+      "opacity": 0.55,
+      "pattern": "grass",
+      "border": "#15803D",
+      "borderWidth": 2,
+      "lineStyle": "property_boundary"
+    },
+    {
+      "id": "soil",
+      "label": "Soil",
+      "fill": "#E7D3B5",
+      "opacity": 0.6,
+      "pattern": "dots",
+      "border": "#92400E",
+      "borderWidth": 2,
+      "lineStyle": "property_boundary"
+    },
+    {
+      "id": "sand",
+      "label": "Sand",
+      "fill": "#FDE68A",
+      "opacity": 0.5,
+      "pattern": "dots",
+      "border": "#A16207",
+      "borderWidth": 2,
+      "lineStyle": "property_boundary"
+    },
+    {
+      "id": "vacant_land",
+      "label": "Vacant land",
+      "fill": "#F5F5F4",
+      "opacity": 0.6,
+      "pattern": "dots",
+      "border": "#57534E",
+      "borderWidth": 2.5,
+      "lineStyle": "property_boundary"
+    },
+    {
+      "id": "asphalt_road",
+      "label": "Asphalt road",
+      "fill": "#94A3B8",
+      "opacity": 0.6,
+      "pattern": "solid",
+      "border": "#334155",
+      "borderWidth": 2,
+      "lineStyle": "road_edge"
+    },
+    {
+      "id": "concrete_road",
+      "label": "Concrete road",
+      "fill": "#E2E8F0",
+      "opacity": 0.75,
+      "pattern": "concrete",
+      "border": "#64748B",
+      "borderWidth": 2,
+      "lineStyle": "road_edge"
+    },
+    {
+      "id": "water_body",
+      "label": "Water body",
+      "fill": "#BAE6FD",
+      "opacity": 0.65,
+      "pattern": "waves",
+      "border": "#0369A1",
+      "borderWidth": 2,
+      "lineStyle": "property_boundary"
+    },
+    {
+      "id": "parking",
+      "label": "Parking area",
+      "fill": "#E0E7FF",
+      "opacity": 0.55,
+      "pattern": "tile",
+      "border": "#4338CA",
+      "borderWidth": 2,
+      "lineStyle": "interior_wall"
+    },
+    {
+      "id": "garden",
+      "label": "Garden",
+      "fill": "#DCFCE7",
+      "opacity": 0.6,
+      "pattern": "grass",
+      "border": "#16A34A",
+      "borderWidth": 2,
+      "lineStyle": "fence"
+    },
+    {
+      "id": "proposed",
+      "label": "Proposed construction",
+      "fill": "#FFFFFF",
+      "opacity": 0,
+      "pattern": "diagonal",
+      "border": "#D97706",
+      "borderWidth": 2,
+      "lineStyle": "dashed_boundary"
+    },
+    {
+      "id": "existing",
+      "label": "Existing construction",
+      "fill": "#CCFBF1",
+      "opacity": 0.55,
+      "pattern": "solid",
+      "border": "#0D9488",
+      "borderWidth": 2.5,
+      "lineStyle": "exterior_wall"
+    }
+  ],
+  "lineStyles": [
+    {
+      "id": "property_boundary",
+      "label": "Property boundary",
+      "color": "#2563EB",
+      "width": 3,
+      "dash": null
+    },
+    {
+      "id": "compound_wall",
+      "label": "Compound wall",
+      "color": "#334155",
+      "width": 4.5,
+      "dash": null
+    },
+    {
+      "id": "interior_wall",
+      "label": "Interior wall",
+      "color": "#475569",
+      "width": 2,
+      "dash": null
+    },
+    {
+      "id": "exterior_wall",
+      "label": "Exterior wall",
+      "color": "#1E3A8A",
+      "width": 3.5,
+      "dash": null
+    },
+    {
+      "id": "road_edge",
+      "label": "Road edge",
+      "color": "#78350F",
+      "width": 2,
+      "dash": [
+        12,
+        4,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "fence",
+      "label": "Fence",
+      "color": "#15803D",
+      "width": 2,
+      "dash": [
+        6,
+        3
+      ]
+    },
+    {
+      "id": "dashed_boundary",
+      "label": "Dashed boundary",
+      "color": "#2563EB",
+      "width": 2.5,
+      "dash": [
+        10,
+        6
+      ]
+    },
+    {
+      "id": "drainage",
+      "label": "Drainage line",
+      "color": "#0284C7",
+      "width": 2,
+      "dash": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "measurement",
+      "label": "Measurement line",
+      "color": "#0D9488",
+      "width": 1.5,
+      "dash": null
+    },
+    {
+      "id": "reference",
+      "label": "Reference line",
+      "color": "#94A3B8",
+      "width": 1.5,
+      "dash": [
+        14,
+        4,
+        2,
+        4
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "id": "door",
+      "label": "Door",
+      "icon": "door_front",
+      "color": "#1E3A8A",
+      "parts": [
+        [
+          "l",
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        [
+          "a",
+          -1,
+          1,
+          2,
+          270,
+          90
+        ],
+        [
+          "l",
+          -1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "window",
+      "label": "Window",
+      "icon": "window",
+      "color": "#1E3A8A",
+      "parts": [
+        [
+          "r",
+          -1,
+          -0.25,
+          2,
+          0.5
+        ],
+        [
+          "l",
+          -1,
+          0,
+          1,
+          0
+        ],
+        [
+          "l",
+          0,
+          -0.25,
+          0,
+          0.25
+        ]
+      ]
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "icon": "fence",
+      "color": "#334155",
+      "parts": [
+        [
+          "l",
+          -1,
+          1,
+          -1,
+          -0.2
+        ],
+        [
+          "l",
+          1,
+          1,
+          1,
+          -0.2
+        ],
+        [
+          "a",
+          -1,
+          1,
+          1,
+          270,
+          90
+        ],
+        [
+          "a",
+          1,
+          1,
+          1,
+          180,
+          90
+        ],
+        [
+          "l",
+          -1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "staircase",
+      "label": "Staircase",
+      "icon": "stairs",
+      "color": "#334155",
+      "parts": [
+        [
+          "r",
+          -0.6,
+          -1,
+          1.2,
+          2
+        ],
+        [
+          "l",
+          -0.6,
+          -0.6,
+          0.6,
+          -0.6
+        ],
+        [
+          "l",
+          -0.6,
+          -0.2,
+          0.6,
+          -0.2
+        ],
+        [
+          "l",
+          -0.6,
+          0.2,
+          0.6,
+          0.2
+        ],
+        [
+          "l",
+          -0.6,
+          0.6,
+          0.6,
+          0.6
+        ],
+        [
+          "l",
+          0,
+          0.9,
+          0,
+          -0.9
+        ],
+        [
+          "f",
+          -0.2,
+          -0.6,
+          0.2,
+          -0.6,
+          0,
+          -0.95
+        ]
+      ]
+    },
+    {
+      "id": "north_arrow",
+      "label": "North arrow",
+      "icon": "north",
+      "color": "#0F172A",
+      "parts": [
+        [
+          "f",
+          0,
+          -1,
+          0.45,
+          0.6,
+          0,
+          0.3,
+          -0.45,
+          0.6
+        ],
+        [
+          "t",
+          0,
+          1,
+          "N"
+        ]
+      ]
+    },
+    {
+      "id": "road_arrow",
+      "label": "Road direction",
+      "icon": "arrow_right_alt",
+      "color": "#78350F",
+      "parts": [
+        [
+          "l",
+          -1,
+          0,
+          0.6,
+          0
+        ],
+        [
+          "f",
+          1,
+          0,
+          0.4,
+          -0.4,
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "parking",
+      "label": "Vehicle parking",
+      "icon": "local_parking",
+      "color": "#4338CA",
+      "parts": [
+        [
+          "r",
+          -0.9,
+          -0.9,
+          1.8,
+          1.8
+        ],
+        [
+          "t",
+          0,
+          0,
+          "P"
+        ]
+      ]
+    },
+    {
+      "id": "tree",
+      "label": "Tree",
+      "icon": "park",
+      "color": "#15803D",
+      "parts": [
+        [
+          "c",
+          0,
+          0,
+          0.9
+        ],
+        [
+          "c",
+          0,
+          0,
+          0.15
+        ],
+        [
+          "l",
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        [
+          "l",
+          -0.5,
+          0.5,
+          0.5,
+          -0.5
+        ]
+      ]
+    },
+    {
+      "id": "well",
+      "label": "Well",
+      "icon": "water",
+      "color": "#0369A1",
+      "parts": [
+        [
+          "c",
+          0,
+          0,
+          0.9
+        ],
+        [
+          "c",
+          0,
+          0,
+          0.6
+        ],
+        [
+          "t",
+          0,
+          0,
+          "W"
+        ]
+      ]
+    },
+    {
+      "id": "water_tank",
+      "label": "Water tank",
+      "icon": "water_damage",
+      "color": "#0369A1",
+      "parts": [
+        [
+          "r",
+          -0.9,
+          -0.7,
+          1.8,
+          1.4
+        ],
+        [
+          "t",
+          0,
+          0,
+          "WT"
+        ]
+      ]
+    },
+    {
+      "id": "electric_pole",
+      "label": "Electricity pole",
+      "icon": "electric_bolt",
+      "color": "#B45309",
+      "parts": [
+        [
+          "c",
+          0,
+          0,
+          0.5
+        ],
+        [
+          "l",
+          -0.9,
+          0,
+          0.9,
+          0
+        ],
+        [
+          "l",
+          0,
+          -0.9,
+          0,
+          0.9
+        ],
+        [
+          "t",
+          0,
+          1.05,
+          "EB"
+        ]
+      ]
+    },
+    {
+      "id": "toilet",
+      "label": "Toilet",
+      "icon": "wc",
+      "color": "#334155",
+      "parts": [
+        [
+          "r",
+          -0.9,
+          -0.9,
+          1.8,
+          1.8
+        ],
+        [
+          "t",
+          0,
+          0,
+          "WC"
+        ]
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "icon": "kitchen",
+      "color": "#334155",
+      "parts": [
+        [
+          "r",
+          -0.9,
+          -0.5,
+          1.8,
+          1
+        ],
+        [
+          "c",
+          -0.45,
+          0,
+          0.25
+        ],
+        [
+          "c",
+          0.45,
+          0,
+          0.25
+        ]
+      ]
+    },
+    {
+      "id": "bedroom",
+      "label": "Bedroom",
+      "icon": "bed",
+      "color": "#334155",
+      "parts": [
+        [
+          "r",
+          -0.7,
+          -1,
+          1.4,
+          2
+        ],
+        [
+          "r",
+          -0.55,
+          -0.85,
+          1.1,
+          0.45
+        ],
+        [
+          "l",
+          -0.7,
+          -0.25,
+          0.7,
+          -0.25
+        ]
+      ]
+    },
+    {
+      "id": "boundary_marker",
+      "label": "Boundary marker",
+      "icon": "flag",
+      "color": "#DC2626",
+      "parts": [
+        [
+          "f",
+          0,
+          -0.9,
+          0.8,
+          0,
+          0,
+          0.9,
+          -0.8,
+          0
+        ],
+        [
+          "l",
+          -1,
+          0,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "areaDisplayUnits": [
+    {
+      "id": "SQFT",
+      "label": "sq ft",
+      "perSqft": 1
+    },
+    {
+      "id": "SQM",
+      "label": "sq m",
+      "perSqft": 0.09290304
+    },
+    {
+      "id": "CENT",
+      "label": "cents",
+      "perSqft": 0.002295684113865932
+    },
+    {
+      "id": "ACRE",
+      "label": "acres",
+      "perSqft": 0.00002295684113865932
+    }
+  ]
+}

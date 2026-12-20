@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+data/
+backups/
+coverage/
+*.log
+backend/src/generated/
+
+# Flutter
+mobile/build/
+mobile/.dart_tool/
+mobile/android/key.properties
+*.jks

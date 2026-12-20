@@ -1,0 +1,796 @@
+// DPB Property Valuation Platform — PostgreSQL schema (Prisma 7)
+// Conventions: UUID PKs, snake_case table/column names, organization_id on every
+// tenant-owned row, created_at/updated_at timestamps, optimistic `version` on
+// rows that the mobile app edits offline.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum RoleCode {
+  ADMIN
+  ENGINEER
+}
+
+enum CaseStatus {
+  NEW
+  ASSIGNED
+  IN_PROGRESS
+  SUBMITTED
+  UNDER_REVIEW
+  CORRECTION_REQUIRED
+  RESUBMITTED
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum CasePriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum LengthUnit {
+  FT
+  M
+}
+
+enum AreaUnit {
+  SQFT
+  SQM
+}
+
+enum MeasurementCategory {
+  PLOT
+  BUILDING
+  FLOOR
+  ROOM
+  OTHER
+}
+
+enum AttachmentCategory {
+  EXTERIOR_PHOTO
+  INTERIOR_PHOTO
+  SITE_PHOTO
+  DOCUMENT_PHOTO
+  DOCUMENT
+  DRAWING_EXPORT
+  OTHER
+}
+
+/// How ticket IDs are built for a finance company's new cases.
+/// Kinds of location kept separately; none overwrites another.
+enum LocationType {
+  ASSIGNED // administrator-provided property point (snapshot when copied for comparison)
+  ENGINEER_CONFIRMED // engineer confirmed the property location on site
+  PHOTO_CAPTURE // device fix at shutter time
+  MANUAL_CORRECTION // engineer/admin moved a point on the map; references the record it corrects
+  IMPORTED_EXIF // coordinates read from an imported photo's EXIF
+  IMPORTED_OCR // coordinates read from visible text, unverified
+}
+
+enum AddressState {
+  DETECTED
+  CONFIRMED
+  CORRECTED
+  PENDING
+  UNAVAILABLE
+}
+
+enum LocationVerification {
+  NEARBY
+  REVIEW
+  MISMATCH
+  NO_REFERENCE
+}
+
+enum LocationReview {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum TicketFormat {
+  NAME_SEQ // BA-RAMESH-000001
+  SEQ_ONLY // BA-000001
+}
+
+enum NotificationType {
+  CASE_ASSIGNED
+  CASE_SUBMITTED
+  CORRECTION_REQUESTED
+  CASE_APPROVED
+  CASE_REJECTED
+  GENERAL
+}
+
+// ───────────────────────── Organization & users ─────────────────────────
+
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  code      String   @unique
+  address   String?
+  phone     String?
+  email     String?
+  website   String?
+  logoKey   String?  @map("logo_key")
+  settings  Json     @default("{}")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  users             User[]
+  engineerProfiles  EngineerProfile[]
+  cases             Case[]
+  properties        Property[]
+  inspections       Inspection[]
+  measurements      Measurement[]
+  drawings          PropertyDrawing[]
+  attachments       Attachment[]
+  valuations        ValuationDetail[]
+  reports           Report[]
+  statusHistory     StatusHistory[]
+  reviewComments    ReviewComment[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+  financeCompanies  FinanceCompany[]
+  caseTypes         CaseType[]
+  photoRequirements PhotoRequirement[]
+  locationRecords   LocationRecord[]
+
+  @@map("organizations")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        RoleCode @unique
+  name        String
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id                String    @id @default(uuid()) @db.Uuid
+  organizationId    String    @map("organization_id") @db.Uuid
+  roleId            String    @map("role_id") @db.Uuid
+  email             String    @unique
+  passwordHash      String    @map("password_hash")
+  fullName          String    @map("full_name")
+  phone             String?
+  isActive          Boolean   @default(true) @map("is_active")
+  failedLoginCount  Int       @default(0) @map("failed_login_count")
+  lockedUntil       DateTime? @map("locked_until")
+  lastLoginAt       DateTime? @map("last_login_at")
+  passwordChangedAt DateTime? @map("password_changed_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  organization        Organization             @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  role                Role                     @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  engineerProfile     EngineerProfile?
+  assignedCases       Case[]                   @relation("CaseAssignee")
+  createdCases        Case[]                   @relation("CaseCreator")
+  inspections         Inspection[]
+  attachments         Attachment[]
+  statusChanges       StatusHistory[]
+  reviewComments      ReviewComment[]
+  notifications       Notification[]
+  refreshTokens       RefreshToken[]
+  passwordResetTokens PasswordResetToken[]
+  auditLogs           AuditLog[]
+  reportVersions      ReportVersion[]
+  syncOperations      SyncOperation[]
+  financeCompanies    FinanceCompanyEngineer[]
+  locationsCreated    LocationRecord[]         @relation("LocationCreatedBy")
+  locationsReviewed   LocationRecord[]         @relation("LocationReviewedBy")
+
+  @@index([organizationId, roleId])
+  @@map("users")
+}
+
+model EngineerProfile {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @unique @map("user_id") @db.Uuid
+  organizationId String    @map("organization_id") @db.Uuid
+  employeeCode   String    @map("employee_code")
+  designation    String?
+  qualification  String?
+  licenseNumber  String?   @map("license_number")
+  region         String?
+  address        String?
+  joinedOn       DateTime? @map("joined_on") @db.Date
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@unique([organizationId, employeeCode])
+  @@map("engineer_profiles")
+}
+
+// ───────────────────────────── Cases ─────────────────────────────
+
+model Case {
+  id               String       @id @default(uuid()) @db.Uuid
+  organizationId   String       @map("organization_id") @db.Uuid
+  referenceNo      String       @map("reference_no")
+  title            String
+  clientName       String?      @map("client_name")
+  purpose          String?
+  priority         CasePriority @default(NORMAL)
+  status           CaseStatus   @default(NEW)
+  assignedToId     String?      @map("assigned_to_id") @db.Uuid
+  createdById      String       @map("created_by_id") @db.Uuid
+  assignedAt       DateTime?    @map("assigned_at")
+  dueDate          DateTime?    @map("due_date") @db.Date
+  submittedAt      DateTime?    @map("submitted_at")
+  approvedAt       DateTime?    @map("approved_at")
+  instructions     String?
+  /// Client organisation (bank / NBFC) that sent the case. Null for legacy cases.
+  financeCompanyId String?      @map("finance_company_id") @db.Uuid
+  /// Company-specific sequence number used in the ticket ID; permanent once issued.
+  ticketSeq        Int?         @map("ticket_seq")
+  applicantName    String?      @map("applicant_name")
+  /// Finance company's own reference (file / case number).
+  financeReference String?      @map("finance_reference")
+  loanReference    String?      @map("loan_reference")
+  /// Admin-defined case type (e.g. Normal Case, Stage Case). Null for cases created before case types existed.
+  caseTypeId       String?      @map("case_type_id") @db.Uuid
+  version          Int          @default(1)
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  financeCompany FinanceCompany?   @relation(fields: [financeCompanyId], references: [id], onDelete: Restrict)
+  caseType       CaseType?         @relation(fields: [caseTypeId], references: [id], onDelete: Restrict)
+  assignedTo     User?             @relation("CaseAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy      User              @relation("CaseCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  property       Property?
+  inspection     Inspection?
+  measurements   Measurement[]
+  drawings       PropertyDrawing[]
+  attachments    Attachment[]
+  locations      LocationRecord[]
+  valuation      ValuationDetail?
+  report         Report?
+  statusHistory  StatusHistory[]
+  reviewComments ReviewComment[]
+  notifications  Notification[]
+
+  @@unique([organizationId, referenceNo])
+  @@unique([financeCompanyId, ticketSeq])
+  @@index([organizationId, status])
+  @@index([financeCompanyId, status])
+  @@index([caseTypeId])
+  @@index([assignedToId, status])
+  @@index([organizationId, assignedAt])
+  @@map("cases")
+}
+
+model Property {
+  id              String    @id @default(uuid()) @db.Uuid
+  caseId          String    @unique @map("case_id") @db.Uuid
+  organizationId  String    @map("organization_id") @db.Uuid
+  propertyType    String?   @map("property_type")
+  addressLine1    String?   @map("address_line1")
+  addressLine2    String?   @map("address_line2")
+  locality        String?
+  city            String?
+  district        String?
+  state           String?
+  pincode         String?
+  latitude        Decimal?  @db.Decimal(9, 6)
+  longitude       Decimal?  @db.Decimal(9, 6)
+  surveyNumber    String?   @map("survey_number")
+  documentRefs    Json      @default("[]") @map("document_refs")
+  ownerName       String?   @map("owner_name")
+  ownerPhone      String?   @map("owner_phone")
+  ownerEmail      String?   @map("owner_email")
+  ownerAddress    String?   @map("owner_address")
+  ownershipType   String?   @map("ownership_type")
+  extra           Json      @default("{}")
+  version         Int       @default(1)
+  clientUpdatedAt DateTime? @map("client_updated_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  case         Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, city])
+  @@map("properties")
+}
+
+model Inspection {
+  id                String      @id @default(uuid()) @db.Uuid
+  caseId            String      @unique @map("case_id") @db.Uuid
+  organizationId    String      @map("organization_id") @db.Uuid
+  engineerId        String      @map("engineer_id") @db.Uuid
+  inspectedAt       DateTime?   @map("inspected_at")
+  siteLatitude      Decimal?    @map("site_latitude") @db.Decimal(9, 6)
+  siteLongitude     Decimal?    @map("site_longitude") @db.Decimal(9, 6)
+  constructionType  String?     @map("construction_type")
+  buildingCondition String?     @map("building_condition")
+  buildingAgeYears  Int?        @map("building_age_years")
+  numberOfFloors    Int?        @map("number_of_floors")
+  floorDetails      Json        @default("[]") @map("floor_details")
+  roadAccess        String?     @map("road_access")
+  roadWidth         Decimal?    @map("road_width") @db.Decimal(8, 2)
+  roadWidthUnit     LengthUnit? @map("road_width_unit")
+  surroundings      String?
+  amenities         String[]    @default([])
+  observations      String?
+  /// Construction stage observed on site (Stage-type cases); one of the case type's stages.
+  constructionStage String?     @map("construction_stage")
+  /// Engineer's estimate of stage completion, 0–100 %.
+  stageProgress     Int?        @map("stage_progress")
+  extra             Json        @default("{}")
+  version           Int         @default(1)
+  clientUpdatedAt   DateTime?   @map("client_updated_at")
+  createdAt         DateTime    @default(now()) @map("created_at")
+  updatedAt         DateTime    @updatedAt @map("updated_at")
+
+  case         Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  engineer     User         @relation(fields: [engineerId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, engineerId])
+  @@map("inspections")
+}
+
+model Measurement {
+  id             String              @id @default(uuid()) @db.Uuid
+  caseId         String              @map("case_id") @db.Uuid
+  organizationId String              @map("organization_id") @db.Uuid
+  clientId       String?             @unique @map("client_id") @db.Uuid
+  category       MeasurementCategory
+  label          String
+  length         Decimal?            @db.Decimal(12, 3)
+  width          Decimal?            @db.Decimal(12, 3)
+  height         Decimal?            @db.Decimal(12, 3)
+  lengthUnit     LengthUnit          @default(FT) @map("length_unit")
+  area           Decimal?            @db.Decimal(14, 3)
+  areaUnit       AreaUnit            @default(SQFT) @map("area_unit")
+  floor          String?
+  remarks        String?
+  sortOrder      Int                 @default(0) @map("sort_order")
+  version        Int                 @default(1)
+  createdAt      DateTime            @default(now()) @map("created_at")
+  updatedAt      DateTime            @updatedAt @map("updated_at")
+
+  case         Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@index([caseId, sortOrder])
+  @@map("measurements")
+}
+
+model PropertyDrawing {
+  id             String     @id @default(uuid()) @db.Uuid
+  caseId         String     @map("case_id") @db.Uuid
+  organizationId String     @map("organization_id") @db.Uuid
+  clientId       String?    @unique @map("client_id") @db.Uuid
+  name           String
+  /// Structured drawing document (points, segments, shapes, labels) — see docs/drawing-format.md
+  data           Json
+  lengthUnit     LengthUnit @default(FT) @map("length_unit")
+  totalArea      Decimal?   @map("total_area") @db.Decimal(14, 3)
+  areaUnit       AreaUnit   @default(SQFT) @map("area_unit")
+  previewFileId  String?    @map("preview_file_id") @db.Uuid
+  version        Int        @default(1)
+  createdAt      DateTime   @default(now()) @map("created_at")
+  updatedAt      DateTime   @updatedAt @map("updated_at")
+
+  case         Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@index([caseId])
+  @@map("property_drawings")
+}
+
+model Attachment {
+  id                String             @id @default(uuid()) @db.Uuid
+  organizationId    String             @map("organization_id") @db.Uuid
+  caseId            String             @map("case_id") @db.Uuid
+  uploadedById      String             @map("uploaded_by_id") @db.Uuid
+  clientId          String?            @unique @map("client_id") @db.Uuid
+  category          AttachmentCategory
+  caption           String?
+  storageKey        String             @unique @map("storage_key")
+  originalName      String             @map("original_name")
+  mimeType          String             @map("mime_type")
+  sizeBytes         Int                @map("size_bytes")
+  checksum          String
+  capturedAt        DateTime?          @map("captured_at")
+  /// Capture coordinates at shutter time (same values as the PHOTO_CAPTURE / IMPORTED_* location record).
+  latitude          Decimal?           @db.Decimal(11, 8)
+  longitude         Decimal?           @db.Decimal(11, 8)
+  /// GPS accuracy in metres, when the device reported one.
+  gpsAccuracy       Decimal?           @map("gps_accuracy") @db.Decimal(8, 2)
+  /// Photo classification — ids from src/catalog/catalog.ts. Null = unclassified (legacy).
+  photoCategory     String?            @map("photo_category")
+  photoSubcategory  String?            @map("photo_subcategory")
+  floor             String?
+  room              String?
+  /// CAMERA | GALLERY | DRAWING | UPLOAD (null for legacy rows)
+  captureSource     String?            @map("capture_source")
+  originalSizeBytes Int?               @map("original_size_bytes")
+  /// e.g. "jpeg q80 max 2048px"
+  compression       String?
+  sortOrder         Int                @default(0) @map("sort_order")
+  deletedAt         DateTime?          @map("deleted_at")
+  createdAt         DateTime           @default(now()) @map("created_at")
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  case         Case             @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  uploadedBy   User             @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  locations    LocationRecord[]
+
+  @@index([caseId, category])
+  @@index([caseId, photoCategory])
+  @@map("attachments")
+}
+
+/// Valuation figures are always entered by a person; the system never generates them.
+model ValuationDetail {
+  id               String    @id @default(uuid()) @db.Uuid
+  caseId           String    @unique @map("case_id") @db.Uuid
+  organizationId   String    @map("organization_id") @db.Uuid
+  landArea         Decimal?  @map("land_area") @db.Decimal(14, 3)
+  landAreaUnit     AreaUnit? @map("land_area_unit")
+  landRate         Decimal?  @map("land_rate") @db.Decimal(14, 2)
+  landValue        Decimal?  @map("land_value") @db.Decimal(16, 2)
+  buildingArea     Decimal?  @map("building_area") @db.Decimal(14, 3)
+  buildingAreaUnit AreaUnit? @map("building_area_unit")
+  buildingRate     Decimal?  @map("building_rate") @db.Decimal(14, 2)
+  depreciationPct  Decimal?  @map("depreciation_pct") @db.Decimal(5, 2)
+  buildingValue    Decimal?  @map("building_value") @db.Decimal(16, 2)
+  marketValue      Decimal?  @map("market_value") @db.Decimal(16, 2)
+  guidelineValue   Decimal?  @map("guideline_value") @db.Decimal(16, 2)
+  realizableValue  Decimal?  @map("realizable_value") @db.Decimal(16, 2)
+  distressValue    Decimal?  @map("distress_value") @db.Decimal(16, 2)
+  remarks          String?
+  extra            Json      @default("{}")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  case         Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@map("valuation_details")
+}
+
+// ───────────────────────────── Reports ─────────────────────────────
+
+model Report {
+  id             String   @id @default(uuid()) @db.Uuid
+  caseId         String   @unique @map("case_id") @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  latestVersion  Int      @default(0) @map("latest_version")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  case         Case            @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  versions     ReportVersion[]
+
+  @@map("reports")
+}
+
+model ReportVersion {
+  id            String     @id @default(uuid()) @db.Uuid
+  reportId      String     @map("report_id") @db.Uuid
+  versionNo     Int        @map("version_no")
+  storageKey    String     @unique @map("storage_key")
+  sizeBytes     Int        @map("size_bytes")
+  checksum      String
+  isFinal       Boolean    @default(false) @map("is_final")
+  caseStatus    CaseStatus @map("case_status")
+  generatedById String     @map("generated_by_id") @db.Uuid
+  createdAt     DateTime   @default(now()) @map("created_at")
+
+  report      Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  generatedBy User   @relation(fields: [generatedById], references: [id], onDelete: Restrict)
+
+  @@unique([reportId, versionNo])
+  @@map("report_versions")
+}
+
+// ───────────────────────── Workflow & activity ─────────────────────────
+
+model StatusHistory {
+  id             String      @id @default(uuid()) @db.Uuid
+  caseId         String      @map("case_id") @db.Uuid
+  organizationId String      @map("organization_id") @db.Uuid
+  fromStatus     CaseStatus? @map("from_status")
+  toStatus       CaseStatus  @map("to_status")
+  changedById    String      @map("changed_by_id") @db.Uuid
+  comment        String?
+  createdAt      DateTime    @default(now()) @map("created_at")
+
+  case         Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  changedBy    User         @relation(fields: [changedById], references: [id], onDelete: Restrict)
+
+  @@index([caseId, createdAt])
+  @@map("status_history")
+}
+
+model ReviewComment {
+  id             String    @id @default(uuid()) @db.Uuid
+  caseId         String    @map("case_id") @db.Uuid
+  organizationId String    @map("organization_id") @db.Uuid
+  authorId       String    @map("author_id") @db.Uuid
+  section        String?
+  comment        String
+  resolvedAt     DateTime? @map("resolved_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  case         Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  author       User         @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([caseId, createdAt])
+  @@map("review_comments")
+}
+
+model Notification {
+  id             String           @id @default(uuid()) @db.Uuid
+  organizationId String           @map("organization_id") @db.Uuid
+  userId         String           @map("user_id") @db.Uuid
+  caseId         String?          @map("case_id") @db.Uuid
+  type           NotificationType
+  title          String
+  body           String
+  readAt         DateTime?        @map("read_at")
+  createdAt      DateTime         @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  case         Case?        @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
+}
+
+// ───────────────────────────── Security ─────────────────────────────
+
+model RefreshToken {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  familyId     String    @map("family_id") @db.Uuid
+  tokenHash    String    @unique @map("token_hash")
+  expiresAt    DateTime  @map("expires_at")
+  revokedAt    DateTime? @map("revoked_at")
+  replacedById String?   @map("replaced_by_id") @db.Uuid
+  userAgent    String?   @map("user_agent")
+  ipAddress    String?   @map("ip_address")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model AuditLog {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String?  @map("organization_id") @db.Uuid
+  userId         String?  @map("user_id") @db.Uuid
+  action         String
+  entity         String
+  entityId       String?  @map("entity_id")
+  metadata       Json     @default("{}")
+  ipAddress      String?  @map("ip_address")
+  userAgent      String?  @map("user_agent")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([entity, entityId])
+  @@map("audit_logs")
+}
+
+/// Idempotency ledger for offline sync pushes: one row per client operation id.
+model SyncOperation {
+  id        String   @id @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  entity    String
+  entityId  String?  @map("entity_id")
+  result    Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("sync_operations")
+}
+
+// ───────────────────────── Finance companies (clients) ─────────────────────────
+
+/// A bank / NBFC that sends valuation cases. A client record, not a tenant.
+model FinanceCompany {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @map("organization_id") @db.Uuid
+  name           String
+  displayName    String?      @map("display_name")
+  code           String?
+  /// 2–4 uppercase letters/digits, unique per organization. Locked once a ticket is issued.
+  ticketPrefix   String       @map("ticket_prefix")
+  ticketFormat   TicketFormat @default(NAME_SEQ) @map("ticket_format")
+  /// Last issued ticket sequence; incremented atomically with UPDATE … RETURNING.
+  lastTicketNo   Int          @default(0) @map("last_ticket_no")
+  branchName     String?      @map("branch_name")
+  contactPerson  String?      @map("contact_person")
+  email          String?
+  phone          String?
+  address        String?
+  notes          String?
+  isActive       Boolean      @default(true) @map("is_active")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  organization      Organization             @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  engineers         FinanceCompanyEngineer[]
+  cases             Case[]
+  photoRequirements PhotoRequirement[]
+
+  @@unique([organizationId, ticketPrefix])
+  @@unique([organizationId, code])
+  @@index([organizationId, isActive])
+  @@map("finance_companies")
+}
+
+/// Engineers eligible to receive a finance company's cases (many-to-many).
+/// Admin-configurable case type. Existing cases without a type are unaffected.
+model CaseType {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  name           String
+  /// Uppercase identifier, unique per organization (e.g. NORMAL, STAGE).
+  code           String
+  description    String?
+  /// Badge colour, #RRGGBB.
+  color          String   @default("#2563EB")
+  sortOrder      Int      @default(0) @map("sort_order")
+  /// Pre-selected when an administrator creates a case.
+  isDefault      Boolean  @default(false) @map("is_default")
+  isActive       Boolean  @default(true) @map("is_active")
+  /// Ordered construction stages the engineer chooses from on site (empty = no stage tracking).
+  stages         String[] @default([])
+  /// When true, a construction stage must be recorded before the case can be submitted.
+  requireStage   Boolean  @default(false) @map("require_stage")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  cases        Case[]
+
+  @@unique([organizationId, code])
+  @@unique([organizationId, name])
+  @@index([organizationId, isActive])
+  @@map("case_types")
+}
+
+model FinanceCompanyEngineer {
+  financeCompanyId String   @map("finance_company_id") @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  financeCompany FinanceCompany @relation(fields: [financeCompanyId], references: [id], onDelete: Cascade)
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([financeCompanyId, userId])
+  @@index([userId])
+  @@map("finance_company_engineers")
+}
+
+/// Optional, admin-configured photo checklist rule. Applies only to cases
+/// created on/after effectiveFrom, so existing cases are never affected.
+model PhotoRequirement {
+  id               String   @id @default(uuid()) @db.Uuid
+  organizationId   String   @map("organization_id") @db.Uuid
+  /// Null = every finance company.
+  financeCompanyId String?  @map("finance_company_id") @db.Uuid
+  /// Null = every property type.
+  propertyType     String?  @map("property_type")
+  categoryId       String   @map("category_id")
+  minCount         Int      @default(1) @map("min_count")
+  isActive         Boolean  @default(true) @map("is_active")
+  effectiveFrom    DateTime @default(now()) @map("effective_from")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  financeCompany FinanceCompany? @relation(fields: [financeCompanyId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, isActive])
+  @@map("photo_requirements")
+}
+
+/// One stored location with its provenance. Coordinates are never edited after creation.
+model LocationRecord {
+  id               String                @id @default(uuid()) @db.Uuid
+  organizationId   String                @map("organization_id") @db.Uuid
+  caseId           String                @map("case_id") @db.Uuid
+  attachmentId     String?               @map("attachment_id") @db.Uuid
+  /// Client-generated id for idempotent offline sync.
+  clientId         String?               @unique @map("client_id") @db.Uuid
+  type             LocationType
+  latitude         Decimal               @db.Decimal(11, 8)
+  longitude        Decimal               @db.Decimal(11, 8)
+  accuracyM        Decimal?              @map("accuracy_m") @db.Decimal(8, 2)
+  altitudeM        Decimal?              @map("altitude_m") @db.Decimal(9, 2)
+  /// Compass heading in degrees (0 = north) when the device provided one.
+  headingDeg       Decimal?              @map("heading_deg") @db.Decimal(5, 1)
+  /// Time of the GPS fix itself.
+  locationAt       DateTime?             @map("location_at")
+  /// Time the photo / confirmation was taken.
+  capturedAt       DateTime?             @map("captured_at")
+  receivedAt       DateTime              @default(now()) @map("received_at")
+  /// GPS | NETWORK | FUSED | EXIF | OCR | MAP | ADMIN
+  source           String
+  isMock           Boolean?              @map("is_mock")
+  detectedAddress  Json?                 @map("detected_address")
+  confirmedAddress Json?                 @map("confirmed_address")
+  addressState     AddressState          @default(PENDING) @map("address_state")
+  geocoder         String?
+  /// When the address was resolved; may be after capture (deferred lookup).
+  geocodedAt       DateTime?             @map("geocoded_at")
+  distanceM        Decimal?              @map("distance_m") @db.Decimal(12, 2)
+  verification     LocationVerification?
+  engineerRemarks  String?               @map("engineer_remarks")
+  reviewStatus     LocationReview?       @map("review_status")
+  reviewNote       String?               @map("review_note")
+  reviewedById     String?               @map("reviewed_by_id") @db.Uuid
+  reviewedAt       DateTime?             @map("reviewed_at")
+  correctsId       String?               @map("corrects_id") @db.Uuid
+  createdById      String                @map("created_by_id") @db.Uuid
+  createdAt        DateTime              @default(now()) @map("created_at")
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  case         Case             @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  attachment   Attachment?      @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+  createdBy    User             @relation("LocationCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  reviewedBy   User?            @relation("LocationReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  corrects     LocationRecord?  @relation("LocationCorrection", fields: [correctsId], references: [id], onDelete: SetNull)
+  corrections  LocationRecord[] @relation("LocationCorrection")
+
+  @@index([caseId, type])
+  @@index([attachmentId])
+  @@index([organizationId, verification])
+  @@map("location_records")
+}

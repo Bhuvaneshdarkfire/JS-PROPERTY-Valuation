@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+/* Design tokens (Stitch "JS Property Valuation" design). Older token names map onto the new palette. */
+@theme {
+  /* Deep Espresso & Terracotta Copper ("Warm Studio"). Older token names map onto this palette. */
+  --color-espresso: #1C1917;       /* sidebar, chrome, strong text */
+  --color-espresso-hover: #292524;
+  --color-on-espresso: #F6F4EF;
+  --color-primary: #B84A27;        /* burnt terracotta: primary actions, active states */
+  --color-primary-dark: #9A3B1D;
+  --color-primary-container: #F9ECE7;
+  --color-on-primary-container: #7A2D15;
+  --color-ochre: #C98A2E;          /* warm ochre: secondary accent, pending */
+  --color-ochre-dark: #8A5B14;
+  --color-ochre-container: #FDF6EA;
+  --color-on-ochre-container: #6B4509;
+  --color-secondary: #C98A2E;
+  --color-secondary-container: #FDF6EA;
+  --color-on-secondary-container: #6B4509;
+  --color-surface-low: #F5F1E9;    /* warm linen tint */
+  --color-surface-container: #ECE6DB;
+  --color-success-container: #EEF3EA;
+  --color-on-success-container: #2F4523;
+  --color-warning-container: #FDF6EA;
+  --color-on-warning-container: #6B4509;
+  --color-error-container: #FCECEC;
+  --color-on-error-container: #7F1D1D;
+  --color-neutral-container: #EFECE6;
+  --color-on-neutral-container: #3B3734;
+
+  --color-navy: #1C1917;           /* ink: headings and strong text */
+  --color-navy-700: #292524;
+  --color-teal: #B84A27;           /* accent: links, active tabs, focus */
+  --color-teal-light: #F9ECE7;
+  --color-muted: #57534E;
+  --color-line: #E4DFD5;
+  --color-canvas: #F6F4EF;
+  --color-danger: #B91C1C;
+  --color-warning: #C98A2E;
+  --color-success: #4D6B3C;
+
+  /* Warm the neutral scale used for table headers, chips and dividers. */
+  --color-slate-50: #F5F1E9;
+  --color-slate-100: #EFECE6;
+  --color-slate-200: #E4DFD5;
+  --color-slate-300: #D3CCC0;
+  --color-slate-400: #A8A097;
+  --color-slate-500: #78716C;
+  --color-slate-600: #57534E;
+  --color-slate-700: #44403C;
+  --color-slate-800: #292524;
+  --color-slate-900: #1C1917;
+
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-canvas text-navy antialiased; }
+h1, h2, h3 { font-family: var(--font-display); }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.font-mono { font-variant-numeric: tabular-nums; }
+/* Faint ochre survey grid used on the login panel. */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(201, 138, 46, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 138, 46, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
